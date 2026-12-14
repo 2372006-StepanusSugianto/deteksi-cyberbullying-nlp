@@ -1,36 +1,38 @@
-# Deteksi Cyberbullying & Ujaran Kebencian Bahasa Indonesia (IN286 - NLP)
+# id-multi-label-hate-speech-and-abusive-language-detection
 
-Repositori proyek mata kuliah **IN286 - Pemrosesan Bahasa Alami** dengan judul:
-> **Klasifikasi Teks Ujaran Kebencian dan Perundungan Siber di Media Sosial Bahasa Indonesia Menggunakan N-Gram TF-IDF dan Algoritma Machine Learning**
+## About this data
+Here we provide our dataset for multi-label hate speech and abusive language detection in the Indonesian Twitter. The main dataset can be seen at **re_dataset** with labels information as follows:
+* **HS** : hate speech label;
+* **Abusive** : abusive language label;
+* **HS_Individual** : hate speech targeted to an individual;
+* **HS_Group** : hate speech targeted to a group;
+* **HS_Religion** : hate speech related to religion/creed;
+* **HS_Race** : hate speech related to race/ethnicity;
+* **HS_Physical** : hate speech related to physical/disability;
+* **HS_Gender** : hate speech related to gender/sexual orientation;
+* **HS_Gender** : hate related to other invective/slander;
+* **HS_Weak** : weak hate speech;
+* **HS_Moderate** : moderate hate speech;
+* **HS_Strong** : strong hate speech.
 
-## Anggota Kelompok
-- **Stepanus Sugianto (2372006)** — Pengumpulan data, EDA, & modul preprocessing (*slang normalization*)
-- **Calvin Yohanis (2272017)** — Ekstraksi fitur *N-Gram TF-IDF* & model *baseline* (Regresi Logistik)
-- **Maverick Rafael Tanadi (2372056)** — Pelatihan model utama (*Linear SVM* & *Random Forest*), analisis eksperimen, & *Hybrid LLM Moderator*
-- **Syahrial Achmad (2372059)** — Evaluasi metrik (*Macro F1-Score*), antarmuka *Streamlit*, & penyusunan proposal IMRAD
+For each label, `1` means `yes` (tweets including that label), `0` mean `no` (tweets are not included in that label). 
 
-## Struktur Repositori
-```text
-.
-├── app_streamlit.py                                   # Aplikasi web Streamlit
-├── Klasifikasi_Cyberbullying_TFIDF_ML_Kelompok.ipynb  # Notebook eksperimen lengkap
-├── requirements.txt                                   # Daftar dependensi Python
-├── dataset/
-│   ├── re_dataset.csv                                 # 13.169 tweet berlabel (Ibrohim & Budi, 2019)
-│   ├── new_kamusalay.csv                              # 15.167 pasangan kata slang-baku
-│   ├── abusive.csv                                    # 125 daftar kata kasar
-│   ├── citation.bib                                   # Referensi BibTeX dataset
-│   └── ...                                            # Dokumentasi gold standard dataset
-└── docs/
-    └── Proposal Kelompok UTS IN286 - Deteksi Cyberbullying.pdf
-```
+Due to Twitter's Terms of Service (now X), we do not provide the hydrated tweets (unfortunately, we forget to store the tweet ID when we collect the data). All usernames and URLs in this dataset are changed into USER and URL. 
 
-## Cara Menjalankan Secara Lokal
-```bash
-pip install -r requirements.txt
-streamlit run app_streamlit.py
-```
+For text normalization in our experiment, we built typo and slang words dictionaries named **new_kamusalay.csv**, that contain two columns (first columns are the typo and slang words, and the second one is the formal words). Here the examples of mapping:
+* *beud --> banget*
+* *jgn --> jangan*
+* *loe --> kamu*
 
-## Sumber & Sitasi Dataset
-Dataset berasal dari penelitian:
-> Muhammad Okky Ibrohim and Indra Budi. 2019. *Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter*. In ALW3: 3rd Workshop on Abusive Language Online, 46–57. (Lisensi: CC BY-NC-SA 4.0)
+Furthermore, we also built abusive lexicon list named **abusive.csv** that can be used for feature extraction.
+
+## More detail
+If you want to know how this dataset was build (include the explanation of crawling and annotation technique) and how we did our experiment in multi-label hate speech and abusive language detection in Indonesian language using this dataset, you can read our paper in here: https://www.aclweb.org/anthology/W19-3506.pdf.
+
+## How to cite us
+This dataset and the other resource can be used for free, but if you want to publish paper/publication using this dataset, please cite this publication:
+
+**Muhammad Okky Ibrohim and Indra Budi. 2019. Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter. In *ALW3: 3rd Workshop on Abusive Language Online, 46-57*.** (Every paper template may have different citation writting. For LaTex user, you can see **citation.bib**).
+
+## License
+<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
